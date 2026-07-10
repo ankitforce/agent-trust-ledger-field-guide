@@ -1,0 +1,30 @@
+{
+  "task": "Update checkout error handling",
+  "intent": "Reduce false payment failures without changing authorization behavior",
+  "agent_plan": [
+    "inspect payment adapter",
+    "patch retry logic for idempotent timeouts",
+    "run focused payment tests"
+  ],
+  "touched_surfaces": [
+    "src/payments/retry.ts",
+    "tests/payments/retry.test.ts"
+  ],
+  "evidence": {
+    "diff_summary": "Added bounded retry for idempotent gateway timeouts.",
+    "tests": [
+      "npm test -- payments/retry.test.ts"
+    ],
+    "manual_checks": [
+      "verified non-idempotent declines are not retried"
+    ],
+    "source_links": []
+  },
+  "risk": "Payment behavior changed; checkout owner review required.",
+  "approval": {
+    "required": true,
+    "owner": "payments-reviewer"
+  },
+  "open_questions": [],
+  "next_action": "Human review before merge"
+}

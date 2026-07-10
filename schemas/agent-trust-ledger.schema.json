@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Trust Ledger Entry",
+  "type": "object",
+  "required": ["task", "intent", "agent_plan", "touched_surfaces", "evidence", "risk", "approval", "next_action"],
+  "properties": {
+    "task": { "type": "string" },
+    "intent": { "type": "string" },
+    "agent_plan": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "touched_surfaces": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "diff_summary": { "type": "string" },
+        "tests": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "manual_checks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source_links": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "risk": { "type": "string" },
+    "approval": {
+      "type": "object",
+      "required": ["required", "owner"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "owner": { "type": "string" }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_action": { "type": "string" }
+  },
+  "additionalProperties": false
+}
